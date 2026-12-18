@@ -1,0 +1,7 @@
+{
+ "baseline":{"expand":false},
+ "candidate":{"expand":true},
+ "shared":{"model":"nimbus-qwen","url":"http://model:11434/v1","k":3,
+ "temperature":0,"seed":42,"max_tokens":112,"max_chars":5200,"tools":5,
+ "calls":2,"parallel":8,"deadline":120,"timeout":55,"prompt":"v1","index":"ru-1"}
+}

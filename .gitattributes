@@ -1,0 +1,8 @@
+*.py text eol=lf
+config.json text eol=lf
+requirements.txt text eol=lf
+Modelfile text eol=lf
+Makefile text eol=lf
+schema.sql -text
+data/service_state.json text eol=crlf
+reports/raw/*.jsonl text eol=lf

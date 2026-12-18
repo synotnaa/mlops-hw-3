@@ -1,0 +1,11 @@
+.env
+.git
+.venv
+runs
+reports
+**/__pycache__
+*.log
+
+models
+nimbus-submission.zip
+.ruff_cache

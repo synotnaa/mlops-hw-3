@@ -1,0 +1,9 @@
+FROM /models/qwen.gguf
+TEMPLATE """{{ range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+"""
+PARAMETER stop <|im_end|>
+PARAMETER stop <|im_start|>
+PARAMETER num_ctx 4096
+PARAMETER num_thread 6

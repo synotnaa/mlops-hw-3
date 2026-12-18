@@ -1,0 +1,48 @@
+name: nimbus-hw3
+x-app: &app
+  build: .
+  env_file: .env
+  environment:
+    DSN: postgresql://nimbus:${POSTGRES_PASSWORD}@db/nimbus
+    CONFIG: ${CONFIG:-baseline}
+  volumes:
+    - ./runs:/app/runs
+  depends_on:
+    db:
+      condition: service_healthy
+services:
+  db:
+    image: pgvector/pgvector:0.8.0-pg16
+    environment:
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes: [database:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "nimbus"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  domain:
+    <<: *app
+    command: uvicorn domain:app --host 0.0.0.0
+  api:
+    <<: *app
+    command: uvicorn agent:app --host 0.0.0.0
+    ports: ["127.0.0.1:8133:8000"]
+  traces:
+    <<: *app
+    command: uvicorn viewer:app --host 0.0.0.0
+    ports: ["127.0.0.1:8134:8000"]
+  model:
+    image: ollama/ollama:0.11.10
+    profiles: [local]
+    environment:
+      OLLAMA_NUM_PARALLEL: 2
+      OLLAMA_CONTEXT_LENGTH: 4096
+    volumes:
+      - weights:/root/.ollama
+      - ./models:/models:ro
+      - ./Modelfile:/Modelfile:ro
+volumes:
+  database:
+  weights:

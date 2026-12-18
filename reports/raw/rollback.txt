@@ -1,0 +1,6 @@
+﻿{'chunks': 22, 'config': 'baseline', 'code': '5440d72faae37d9b', 'domain': True, 'llm': True}
+[{'question': 'Подготовь обращение: поиск недоступен', 'answer': 'Предложение {"pid": "a9187713988d473c89ea1dd5cdadc395", "body": {"service_id": "search", "subject": "Проблема сервиса search", "description": "поиск недоступен", "priority": "P3"}} — подтвердите отдельной командой.'}]
+{'chunks': 22, 'config': 'candidate', 'code': '5440d72faae37d9b', 'domain': True, 'llm': True}
+[{'question': 'Подготовь обращение: поиск недоступен', 'answer': 'Предложение {"pid": "a9187713988d473c89ea1dd5cdadc395", "body": {"service_id": "search", "subject": "Проблема сервиса search", "description": "поиск недоступен", "priority": "P3"}} — подтвердите отдельной командой.'}]
+{'chunks': 22, 'config': 'baseline', 'code': '5440d72faae37d9b', 'domain': True, 'llm': True}
+[{'question': 'Подготовь обращение: поиск недоступен', 'answer': 'Предложение {"pid": "a9187713988d473c89ea1dd5cdadc395", "body": {"service_id": "search", "subject": "Проблема сервиса search", "description": "поиск недоступен", "priority": "P3"}} — подтвердите отдельной командой.'}]
